@@ -1,0 +1,19 @@
+<div class="flex align-items-center justify-content-center" style="height: 100%">
+  <div class="flex flex-column align-items-center" style="padding:16px;max-width:420px">
+    <h2>Connexion</h2>
+    <form (ngSubmit)="submit()" class="flex flex-column align-items-center w-full">
+      <div class="p-field w-full">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="email" name="email" required class="p-inputtext p-component w-full" />
+      </div>
+      <div class="p-field w-full" style="margin-top:8px">
+        <label>Mot de passe</label>
+        <input type="password" [(ngModel)]="password" name="password" required class="p-inputtext p-component w-full" />
+      </div>
+      @if (error) {
+        <div style="color:darkred;margin-top:8px">{{ error }}</div>
+      }
+      <p-button type="submit" [disabled]="loading" styleClass="mt-3">Se connecter</p-button>
+    </form>
+  </div>
+</div>
